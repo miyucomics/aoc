@@ -1,11 +1,13 @@
-import hashlib
+from hashlib import md5
 
 with open("input.txt") as file:
-    key = file.read().strip()
+    base = md5(file.read().strip().encode())
 
 n = 1
 while True:
-    digest = hashlib.md5(f"{key}{n}".encode()).hexdigest()
+    copy = base.copy()
+    copy.update(str(n).encode())
+    digest = copy.hexdigest()
     if digest.startswith("000000"):
         print(n)
         exit()
