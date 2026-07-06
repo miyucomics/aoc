@@ -1,0 +1,1 @@
+I used spatial compression in order to solve both parts 1 and parts 2 faster. numpy definitely could have solved both trivially as well.
