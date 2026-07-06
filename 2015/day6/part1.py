@@ -1,7 +1,5 @@
 import re
 
-rows = [0] * 1000
-
 instructions = []
 with open("input.txt") as file:
     for line in file.read().splitlines():
@@ -16,7 +14,7 @@ x_indices = {val: i for i, val in enumerate(xs)}
 y_indices = {val: i for i, val in enumerate(ys)}
 
 # a compressed cell within this grid covers the region
-# [xs[i] to xs[i + 1]) by [ys[i] to ys[i + 1])
+# [xs[i] to xs[i + 1]) by [ys[j] to ys[j + 1])
 grid = [[False] * (len(xs) - 1) for _ in range(len(ys) - 1)]
 
 for op, x1, y1, x2, y2 in instructions:
