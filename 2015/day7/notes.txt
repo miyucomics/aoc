@@ -1,0 +1,3 @@
+I always love this type of AoC puzzle that amounts to simulating a machine. The data format can certainly be better, but you can end up representing the entire puzzle as a graph and trust that there are no cycles. Then, you can resolve at each stage, caching as needed. It is a lovely piece of recursion.
+
+The only thing to note in Part 2 is making sure to clear the cache.
