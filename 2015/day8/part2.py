@@ -2,13 +2,8 @@ total = 0
 
 with open("input.txt") as file:
     for line in file.read().splitlines():
-        total -= len(line) - 2
-
-        i = 0
-        while i < len(line):
-            total += 1
-            if line[i] in '"\\':
-                total += 1
-            i += 1
+        total += 2 - len(line) + sum(2 if c in '"\\' else 1 for c in line)
+        # add 2 because of the outer quotes
+        # escaped chars count for two
 
 print(total)
