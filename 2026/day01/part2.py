@@ -1,11 +1,15 @@
 counts = {}
 
 with open("input.txt") as file:
-    for line in file.read().splitlines():
+    for line in file:
         num = int(line)
-        if num not in counts:
-            counts[num] = 0
-        counts[num] += 1
+        counts[num] = counts.get(num, 0) + 1
 
-least = sorted(counts.keys(), key=lambda x: counts[x])[:3]
-print(least[0] * least[1] * least[2])
+top = []
+for num, count in counts.items():
+    top.append((count, num))
+    top.sort()
+    del top[3:]
+
+a, b, c = (num for _, num in top)
+print(a * b * c)
