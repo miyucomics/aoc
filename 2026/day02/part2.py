@@ -1,34 +1,19 @@
 counts = {}
 
-pos = {
-    "r": 0,
-    "o": 1,
-    "y": 2,
-    "g": 3,
-    "b": 4,
-    "v": 5,
-}
-
 with open("input.txt") as file:
     for char in file.read().strip():
         counts[char] = counts.get(char, 0) + 1
 
-smallest_start = min(counts.keys(), key=lambda i: pos[i])
-new_program = smallest_start * counts[smallest_start]
-last = pos[smallest_start]
-del counts[smallest_start]
+total = 0
+current = 0
+order = "roygbv"
 
 while counts:
-    smallest_start = max(counts.keys(), key=lambda i: (pos[i] - last) % 6)
-    new_program += smallest_start * counts[smallest_start]
-    last = pos[smallest_start]
-    del counts[smallest_start]
+    # pick the remaining color that is furthest ahead of our current position
+    best = max(counts, key=lambda i: (order.index(i) - current) % 6 or 6)
+    total += (order.index(best) - current) % 6 or 6  # first move to it
+    total += 6 * (counts[best] - 1)  # then do the remaining laps, 6 each
+    current = order.index(best)
+    del counts[best]
 
-position = 0
-world = "roygbvroygbv"
-
-for char in new_program:
-    vision = world[(position + 1) % 6 :]
-    position += vision.find(char) + 1
-
-print(position)
+print(total)
