@@ -1,0 +1,3 @@
+This was an unusually difficult Day 2. My initial solution for Part 2 had a bug where it would not function properly and pick the furthest starting point if the input does not contain any reds.
+
+At first, I also did a world and vision setup where the world was "roygbvroygbv". Then I would slice up until the current color, and use find + 1 to get the distance to the next color. That worked but it was a bit hacky.
