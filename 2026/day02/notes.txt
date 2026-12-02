@@ -1,3 +1,22 @@
 This was an unusually difficult Day 2. My initial solution for Part 2 had a bug where it would not function properly and pick the furthest starting point if the input does not contain any reds.
 
 At first, I also did a world and vision setup where the world was "roygbvroygbv". Then I would slice up until the current color, and use find + 1 to get the distance to the next color. That worked but it was a bit hacky.
+
+I also came up with a really good Part 2 solution shortly after I turned off my computer and went to bed, so I had to drag myself up to work on it. It's shorter and faster than a greedy loop at the cost of being not obviously correct.
+
+Let d be a color's distance from red, where red is at 6. That can be expressed as "oygbvr".index(c) + 1.
+
+The greedy order visits colors in decreasing d, so the first move costs h, the highest d present. Each repeat costs 6 to loop around fully, so we can do 6(n - k) where n is program length and k is number of distinct colors. Everything over k is a repeat.
+
+Each of the k - 1 color changes goes to a lower d, so it costs 6 - drop. The drops telescope to h - l, where l is the lowest d present so the changes cost 6(k - 1) - (h - l). This can easily be demonstrated by giving each color a distance from red value. r is 6, o is 1, y is 2, ..., v is 5. Greedy visits colors in decreasing d, so let d_1 = h and d_i be strictly larger than d_(i + 1); the sequence is strictly decreasing because all colors are a different distance. d_k is l, the lowest d.
+
+The robot sits on a color with value d_i and moves to a smaller one d_(i + 1). It can not move backwards so it wraps around the cycle, and the distance traveled is 6 - (d_i - d_(i + 1)). Summing over all k - 1 changes, that is the summation of 6 - (d_i - d_(i + 1)), or 6(k - 1) - the summation of d_i - d_(i + 1).
+
+Written out, that second summation is d_1 - d_2 + d_2 - d_3 + d_3 - d_4 + ... + d_{k - 1} - d_k. Every middle term disappears to leave d_1 - d_k, or h - l.
+
+Add the three pieces:
+- h from the first move from red
+- 6(n - k) from repeats
+- 6(k - 1) - (h - l) for changes
+
+You get 6n - 6 + l. Since l = lowest_index + 1, that's 6n + lowest_index - 5.
