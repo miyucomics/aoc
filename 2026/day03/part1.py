@@ -1,31 +1,22 @@
-data = []
+loopable = {}
+exists = set()
 
 with open("input.txt") as file:
-    data = file.read().strip()
-    width = data.find("\n")
-    data = data.replace("\n", "")
-    height = len(data) // width
-
-
-def query(x, y):
-    if x < 0 or x >= width:
-        return False
-    if y < 0 or y >= height:
-        return False
-    return data[y * width + x] == "#"
-
+    for y, line in enumerate(file.read().splitlines()):
+        for x, char in enumerate(line):
+            if char == "#":
+                if y not in loopable:
+                    loopable[y] = []
+                loopable[y].append(x)
+                exists.add((x, y))
 
 squares = 0
 
-for x in range(width):
-    for y1 in range(height):
-        if not query(x, y1):
-            continue
-        for y2 in range(y1 + 1, height):
-            if not query(x, y2):
-                continue
-            side_length = y2 - y1
-            if query(x + side_length, y1) and query(x + side_length, y2):
+for y, xs in loopable.items():
+    for i in range(len(xs)):
+        for j in range(i + 1, len(xs)):
+            side = xs[j] - xs[i]
+            if (xs[i], y + side) in exists and (xs[j], y + side) in exists:
                 squares += 1
 
 print(squares)
