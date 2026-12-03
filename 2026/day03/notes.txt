@@ -1,0 +1,5 @@
+This was a much harder Day 3 than previous years I feel. Initially, I solved the problem using complex numbers before I switched to using tuples for efficiency since we do not need fractional parts.
+
+Part 1 works pretty easily by storing all the points that exist, and then going row by row, checking every pair of x values on that row. Then we get the side length and check if the point shifted down from both x values at the y elevation exists, and if so, that is a square.
+
+Part 2 was harder. At first I tried doing row-based hacks but after a while, I gave that up. Instead, I iterate over every pair of points, treat that as an edge, and rotate that edge by ninety degrees and build the rest of the square from that. Two of the points are known so we only need two existence checks. However, every square is counted twice by its top and right edges, so I divide by two to get rid of that.
