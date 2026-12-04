@@ -1,18 +1,7 @@
 def attempt_length(line, length):
-    requirements = [None] * length
-
-    for i, char in enumerate(line):
-        j = i % length
-        if requirements[j] is None and char != "?":
-            requirements[j] = char
-
-    for i, char in enumerate(line):
-        j = i % length
-        if char == "?":
-            continue
-        if requirements[j] != char:
+    for i in range(length):
+        if len(set(line[i::length]) - {"?"}) > 1:
             return False
-
     return True
 
 
