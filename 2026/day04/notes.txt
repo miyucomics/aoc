@@ -1,0 +1,7 @@
+This is a problem where having a pen and paper to properly draw things out really helped solve it rather than just typing and trying to imagine everything.
+
+At first, I considered factoring the length to find out valid ones that could evenly divide it but then I remembered that the buffer length does not have to divide the total line. Thus, I resolved to try every length starting from a 1-sized buffer to a line-sized buffer (guaranteed to pass although hopefully it never reaches that point).
+
+Inside the attempt_length function, I initially constructed an n-length buffer and did two passes. The first pass looped through and populated the buffer with characters when they were non-?'s. Then a second pass ran through and checked everything modulo'd to the buffer to make sure that there were no contradictions, bailing out early as soon as there is a fault. Because I start checking with the smallest buffers, the first success is the answer.
+
+This worked but it took a noticeable second for the Part 2 so I reconsidered my approach. Instead, I would use a list slice for each index within length, from 0 to length - 1 inclusive. I would then use a step of length in order to collect all the positions that occur at that modulo, take the set, and there should be only one or two things: all ?'s or a letter plus a ?. Subtracting off the ? from the set, I check if the length is greater than one, meaning there are multiple letters and bail out early if so. This lets the loop run in C, which is of course faster.
