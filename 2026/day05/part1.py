@@ -1,30 +1,27 @@
 def make_button(token):
-    content = token[1:-1]
-    if "->" in content:
-        old, new = content.split("->")
-        return lambda x: int(str(x).replace(old, new))
-
-    if content == "bksp":
-        return lambda x: x // 10
-    if content == "oct":
-        return lambda x: int(oct(x)[2:])
-    if content[0] == "*":
-        factor = int(content[1:])
-        return lambda x: x * factor
-    if content[0] == "/":
-        divisor = int(content[1:])
-        return lambda x: x // divisor
-
-    return lambda x: int(str(x) + content)
+    match token[1:-1]:
+        case "bksp":
+            return lambda x: x // 10
+        case "oct":
+            return lambda x: int(f"{x:o}")
+        case token if "->" in token:
+            old, new = token.split("->")
+            return lambda x: int(str(x).replace(old, new) or "0")
+        case token if token.startswith("*"):
+            factor = int(token[1:])
+            return lambda x: x * factor
+        case token if token.startswith("/"):
+            divisor = int(token[1:])
+            return lambda x: x // divisor
+        case token:
+            return lambda x: int(f"{x}{token}")
 
 
 with open("input.txt") as file:
     buttons = [make_button(token) for token in file.read().strip().split()]
 
 possible = {0}
-for i in range(3):
-    for value in list(possible):
-        for button in buttons:
-            possible.add(button(value))
+for _ in range(3):
+    possible |= {button(value) for value in possible for button in buttons}
 
 print(sum(possible))
