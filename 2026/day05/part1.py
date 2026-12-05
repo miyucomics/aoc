@@ -6,7 +6,7 @@ def make_button(token):
             return lambda x: int(f"{x:o}")
         case token if "->" in token:
             old, new = token.split("->")
-            return lambda x: int(str(x).replace(old, new) or "0")
+            return lambda x: int(str(x).replace(old, new))
         case token if token.startswith("*"):
             factor = int(token[1:])
             return lambda x: x * factor
@@ -20,8 +20,10 @@ def make_button(token):
 with open("input.txt") as file:
     buttons = [make_button(token) for token in file.read().strip().split()]
 
-possible = {0}
+reachable = {0}
+frontier = {0}
 for _ in range(3):
-    possible |= {button(value) for value in possible for button in buttons}
+    frontier = {b(v) for v in reachable for b in buttons} - reachable
+    reachable |= frontier
 
-print(sum(possible))
+print(sum(reachable))

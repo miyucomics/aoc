@@ -20,14 +20,14 @@ def make_button(token):
 with open("input.txt") as file:
     buttons = [make_button(token) for token in file.read().strip().split()]
 
-possible = {0}
+reachable = {0}
 frontier = [0]
 while frontier:
     value = frontier.pop()
     for button in buttons:
         result = button(value)
-        if result < 10000 and result not in possible:
+        if result < 10000 and result not in reachable:
             frontier.append(result)
-            possible.add(result)
+            reachable.add(result)
 
-print(sum(possible))
+print(sum(reachable))
