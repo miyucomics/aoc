@@ -25,6 +25,6 @@ possible = {0}
 for i in range(3):
     for value in list(possible):
         for button in buttons:
-            possible.add(int(button(value)))
+            possible.add(button(value))
 
 print(sum(possible))
