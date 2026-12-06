@@ -1,0 +1,11 @@
+This was a very difficult Part 2, after an already non-trivial Part 1. For Part 1, I got stuck in this tangent where I took a corner and found the two corners closest to it, then took one of those corners and found the midpoint to the furthest corner from the original, and with that midpoint and the one from the original to the other close corner that we didn't use, I would find the midpoint which would be the center. In other words, if a were the original, I found c and g, found h from g and i, and then took the midpoint of b and h. That was very slow and inoptimal.
+
+a-b-c
+| | |
+d-e-f
+| | |
+g-h-i
+
+The more elegant approach is of course to get the distance of every node from each of the corners using a simple queue and cache, and then find the point that is the least far from all of the corners. That was Part 1.
+
+Part 2 used some basic linear algebra for space transformations but I essentially mapped every point onto a local coordinate grid, and then teased out what the rotation and flipping of that grid would be, and then applied the correct transformation that preserved the corners we know about.
