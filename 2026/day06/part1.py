@@ -18,43 +18,20 @@ with open("input.txt") as file:
             lights[neighbor].add(name)
 
 
-# returns a path between two points
-# my input is less than 50x50 so this should be reasonable
-def find_path(a, b):
-    queue = deque(map(lambda x: (x, ()), lights[a]))
-    seen = set()
+def find_distances(start):
+    distances = {start: 0}
+    queue = deque([start])
 
     while queue:
-        new = queue.popleft()
-        seen.add(new[0])
+        current = queue.popleft()
+        for neighbor in lights[current]:
+            if neighbor not in distances:
+                distances[neighbor] = distances[current] + 1
+                queue.append(neighbor)
 
-        if new[0] == b:
-            path = new[1]
-            return path
-
-        for neighbor in lights[new[0]]:
-            if neighbor not in seen:
-                queue.append((neighbor, new[1] + tuple([new[0]])))
-
-    assert False
+    return distances
 
 
-# must have four corners
 corners = [name for name, neighbors in lights.items() if len(neighbors) == 2]
-
-# find the two closest corners and get their mid points
-primary_corner = corners[0]
-paths = [(corner, find_path(primary_corner, corner)) for corner in corners[1:]]
-
-furthest_corner = max(paths, key=lambda x: len(x[1]))
-paths.remove(furthest_corner)
-
-near_middle = paths[0][1]
-near_middle = near_middle[len(near_middle) // 2]
-
-far_middle = find_path(paths[1][0], furthest_corner[0])
-far_middle = far_middle[len(far_middle) // 2]
-
-middle = find_path(near_middle, far_middle)
-middle = middle[len(middle) // 2]
-print(middle)
+all_distances = [find_distances(corner) for corner in corners]
+print(min(lights, key=lambda x: max(dist[x] for dist in all_distances)))
