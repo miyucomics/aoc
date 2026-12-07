@@ -65,7 +65,7 @@ for coeffs, rhs in equations:
 
     # somehow we have managed to say (x, y) = (0, 0) when x or y is not 0
     if not coeffs and (rx != 0 or ry != 0):
-        raise "logic error"
+        raise ValueError("logic error")
 
     # we have a new equation containing at least one undefined point
     # choose one and make its coefficient 1.
