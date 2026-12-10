@@ -1,0 +1,3 @@
+This was a really great day for data structures! Part 1 is a simple BFS that I overcomplicated as dijkstra's at first, but I simplified it. I cached all the moves and stored the grid as a 1D string due to the # walls enclosing it.
+
+Part 2 was definitely much trickier. I ended up having to expand my BFS back into full A*, making it want to reduce the distance between the furthest robot from its shelter, and the shelter.
