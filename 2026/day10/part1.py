@@ -1,5 +1,4 @@
-from heapq import heappush, heappop
-from itertools import count
+from collections import deque
 
 with open("input.txt") as file:
     grids = file.read().strip().split("\n\n")
@@ -7,45 +6,47 @@ with open("input.txt") as file:
     grids = [grid.replace("\n", "") for grid in grids]
 
 
-def dijkstra(start, successor, success):
-    index = count()
-    frontier = [(0, next(index), start)]
-    best = {start: 0}
+def bfs(start, successor, success):
+    seen = {start}
+    queue = deque([(start, 0)])
 
-    while frontier:
-        cost, _, state = heappop(frontier)
-        if cost > best[state]:
-            continue
-
-        if success(state):
-            return cost
+    while queue:
+        state, cost = queue.popleft()
 
         for nxt in successor(state):
-            new_cost = cost + 1
-            if new_cost < best.get(nxt, float("inf")):
-                best[nxt] = new_cost
-                heappush(frontier, (new_cost, next(index), nxt))
+            if nxt in seen:
+                continue
+            if success(nxt):
+                return cost + 1
+            seen.add(nxt)
+            queue.append((nxt, cost + 1))
 
     return None
 
 
-def robot_successor(loc, width, grid):
-    new_results = []
-    for offset in [-1, 1, -width, width]:
-        if grid[loc + offset] != "#":
-            new_results.append(loc + offset)
-    return new_results
+def precalculate_moves(width, grid):
+    moves = []
+    for loc, char in enumerate(grid):
+        if char == "#":
+            moves.append(set())
+        else:
+            moves.append(
+                {
+                    loc + offset
+                    for offset in (-1, 1, -width, width)
+                    if grid[loc + offset] != "#"
+                }
+            )
+    return moves
 
 
 answer = 1
 for width, grid in zip(widths, grids):
+    cache = precalculate_moves(width, grid)
     answer *= sum(
-        dijkstra(
-            robot,
-            lambda loc: robot_successor(loc, width, grid),
-            lambda loc: grid[loc] == "S",
-        )
-        for robot in [loc for loc, char in enumerate(grid) if char == "@"]
+        bfs(i, lambda loc: cache[loc], lambda loc: grid[loc] == "S")
+        for i, ch in enumerate(grid)
+        if ch == "@"
     )
 
 print(answer)
