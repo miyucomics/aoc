@@ -130,13 +130,13 @@ def build_up(recursive, summaries, doors_on_side):
     return output
 
 
-width = 1
+doors_on_side = 1
 summaries = {room: generate_base_summary(mundane[room]) for room in recursive}
 for _ in range(1, 10):
     summaries = {
-        room: build_up(recursive[room], summaries, width) for room in recursive
+        room: build_up(recursive[room], summaries, doors_on_side) for room in recursive
     }
-    width *= width
+    doors_on_side *= width
 
 print(
     min(
